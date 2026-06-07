@@ -12,7 +12,21 @@ Apple reference SDK for Wallet Association Protocol v0.1.
 - macOS 13+
 - iOS 16+
 
-## Local SwiftPM Usage
+## SwiftPM Usage
+
+Use the tagged GitHub package for app builds:
+
+```swift
+.package(url: "https://github.com/stevesarmiento/wallet-association-protocol.git", exact: "0.2.0")
+```
+
+```swift
+.product(name: "WalletAssociationCore", package: "wallet-association-protocol")
+.product(name: "WalletAssociationLocalhost", package: "wallet-association-protocol")
+.product(name: "WalletAssociationRelay", package: "wallet-association-protocol")
+```
+
+Use the local package path only when developing against a sibling checkout:
 
 ```swift
 .package(path: "../wallet-association-protocol/swift")
@@ -21,6 +35,7 @@ Apple reference SDK for Wallet Association Protocol v0.1.
 ```swift
 .product(name: "WalletAssociationCore", package: "WalletAssociationProtocol")
 .product(name: "WalletAssociationLocalhost", package: "WalletAssociationProtocol")
+.product(name: "WalletAssociationRelay", package: "WalletAssociationProtocol")
 ```
 
 ## Localhost Bridge Setup

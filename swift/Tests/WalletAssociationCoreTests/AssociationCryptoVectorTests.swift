@@ -175,9 +175,16 @@ private struct VectorEnvelope: Decodable {
 
 private func loadVector<T: Decodable>(_ type: T.Type, named name: String) throws -> T {
     let packageRoot = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+    let testFileURL = URL(fileURLWithPath: #filePath)
+    let repositoryRoot = testFileURL
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
     let candidates = [
+        repositoryRoot.appendingPathComponent("test-vectors/v0.1/\(name).json"),
         packageRoot.deletingLastPathComponent().appendingPathComponent("test-vectors/v0.1/\(name).json"),
-        URL(fileURLWithPath: "/Users/stevensarmi/Code/wallet-association-protocol/test-vectors/v0.1/\(name).json")
+        packageRoot.appendingPathComponent("test-vectors/v0.1/\(name).json")
     ]
     guard let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) else {
         throw XCTSkip("wallet-association-protocol test vectors are not available")

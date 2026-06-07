@@ -65,7 +65,14 @@ helpers, Keychain session token storage, and the localhost bridge server. Wallet
 apps still own UI prompts, signing, account mapping, network policy, and settings
 screens.
 
-Native can consume the local Swift package with:
+Native apps can consume the tagged Swift package from GitHub:
+
+```swift
+.package(url: "https://github.com/stevesarmiento/wallet-association-protocol.git", exact: "0.2.0")
+```
+
+For local development against a sibling checkout, use the Swift package under
+`swift/`:
 
 ```swift
 .package(path: "../wallet-association-protocol/swift")
